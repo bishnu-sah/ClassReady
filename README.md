@@ -1,59 +1,90 @@
+<div align="center">
 
-# ClassReady — Device Check & Troubleshooting Assistant
+# 🎓 ClassReady
 
-## Project Overview
+### Device Check & Troubleshooting Assistant
 
-ClassReady is a browser-based device diagnostic and troubleshooting
-application designed to help students and tutors verify their device
-readiness before joining online classes.
+**Check your devices. Resolve technical issues. Join your class with confidence.**
 
-The application checks camera, microphone, speaker, browser compatibility,
-device permissions, and secure connection status. It also provides guided
-troubleshooting and generates diagnostic reports for technical support teams.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
-## Key Features
+![Build](https://img.shields.io/badge/Production%20Build-Passed-22c55e?style=flat-square)
+![Layout](https://img.shields.io/badge/Layout-Responsive-2563eb?style=flat-square)
 
-- Browser and operating system detection
-- Secure connection verification
-- Camera and microphone permission checks
-- Live camera preview
-- Real-time microphone audio level monitoring
-- Speaker audio testing
-- Camera and microphone device selection
-- Complete device readiness check
-- Interactive troubleshooting assistant
-- Step-by-step troubleshooting guidance
-- Diagnostic report generation
-- Copy diagnostic report to clipboard
-- Reset device check functionality
-- Responsive user interface
+[Overview](#-overview) • [Features](#-features) • [Architecture](#-architecture) • [Getting Started](#-getting-started) • [Testing](#-testing)
 
-## Technology Stack
+</div>
+
+---
+
+## 📖 Overview
+
+ClassReady is a browser-based diagnostic assistant designed to help students and tutors identify and resolve common technical issues before joining online classes.
+
+It combines device readiness checks, interactive troubleshooting and shareable diagnostic reports in a single responsive interface.
+
+## ✨ Features
+
+| Feature | Description |
+| :--- | :--- |
+| 📷 Camera check | Live preview, device selection and user confirmation |
+| 🎙️ Microphone check | Real-time audio level monitoring and device selection |
+| 🔊 Speaker check | Audio playback with user confirmation |
+| 🔐 Permissions | Camera and microphone permission detection |
+| 💻 System information | Browser, operating system and secure context detection |
+| 🛠️ Troubleshooting | Guided solutions with feedback and escalation |
+| 📋 Diagnostics | Generate and copy a technical support report |
+| 🔄 Reset | Clear previous results and restart device checks |
+| 📱 Responsive UI | Layout designed for desktop and smaller screens |
+
+## 🖼️ Application Preview
+
+<!-- Add screenshots to docs/screenshots/ and uncomment the corresponding lines. -->
+<!-- ![Desktop dashboard](docs/screenshots/dashboard.png) -->
+<!-- ![Troubleshooting assistant](docs/screenshots/troubleshooting.png) -->
+<!-- ![Mobile layout](docs/screenshots/mobile.png) -->
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    A[ClassReady UI] --> B[System and permission checks]
+    A --> C[Device testing]
+    B --> D[Application state]
+    C --> D
+    D --> E[Overall readiness]
+    D --> F[Troubleshooting assistant]
+    F --> D
+    D --> G[Diagnostic report]
+```
+
+## ⚙️ Technology Stack
 
 | Technology | Purpose |
-|------------|---------|
-| HTML5 | Application structure |
-| CSS3 | Styling and responsive design |
-| JavaScript (ES6+) | Application logic |
-| Vite | Development and production build |
+| :--- | :--- |
+| HTML5 & CSS3 | Structure, styling and responsive layout |
+| Vanilla JavaScript | Application logic and state management |
+| Vite | Development server and production build |
 | MediaDevices API | Camera and microphone access |
-| Web Audio API | Audio monitoring and testing |
-| Permissions API | Browser permission detection |
+| Web Audio API | Audio monitoring and playback |
+| Permissions API | Permission status detection |
 | Clipboard API | Copy diagnostic reports |
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
 ClassReady/
 ├── src/
-│   ├── main.js
-│   ├── deviceCheck.js
-│   ├── diagnostics.js
-│   ├── environment.js
-│   ├── permissions.js
-│   ├── troubleshooting.js
-│   └── style.css
-├── public/
+│   ├── main.js              # Application orchestration
+│   ├── deviceCheck.js       # Device testing
+│   ├── diagnostics.js       # Diagnostic logic
+│   ├── environment.js       # System information
+│   ├── permissions.js       # Permission handling
+│   ├── troubleshooting.js  # Guided troubleshooting
+│   └── style.css            # Application styling
 ├── index.html
 ├── package.json
 ├── package-lock.json
@@ -62,120 +93,87 @@ ClassReady/
 └── README.md
 ```
 
-## Installation and Setup
+## 🚀 Getting Started
 
-### Prerequisites
+**Prerequisites:** Node.js (compatible with the installed Vite version), npm and a modern browser.
 
-- Node.js
-- npm
-- Modern web browser
-- Camera, microphone and speakers
-
-### Install Dependencies
+### 1. Clone the repository
 
 ```bash
-npm install
+git clone https://github.com/bishnu-sah/ClassReady.git
+cd ClassReady
 ```
 
-### Run Development Server
+### 2. Install dependencies
+
+```bash
+npm ci
+```
+
+### 3. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:5173 in your browser.
+Open the local URL displayed in the terminal (typically `http://localhost:5173`).
 
-### Production Build
+### 4. Build and preview
 
 ```bash
 npm run build
-```
-
-### Preview Production Build
-
-```bash
 npm run preview
 ```
 
-Open http://localhost:4173 in your browser.
+Open the preview URL (typically `http://localhost:4173`).
 
-## Application Workflow
+## 🛠️ Troubleshooting Workflow
 
-1. Detect browser and operating system.
-2. Check device availability and permissions.
-3. Test camera functionality.
-4. Monitor microphone audio levels.
-5. Test speaker functionality.
-6. Display overall device readiness.
-7. Provide troubleshooting guidance when required.
-8. Generate a diagnostic report for technical support.
+1. Select the problem you are experiencing.
+2. Follow the suggested troubleshooting step.
+3. Confirm whether the solution worked.
+4. Continue to the next step if necessary.
+5. Retest the affected device after a successful solution.
+6. If the issue persists, generate and share a diagnostic report with technical support.
 
-## Troubleshooting Assistant
+## 📋 Diagnostic Report
 
-The application provides guided solutions for:
+The report summarizes system information, device availability, permissions, test results, detected errors, troubleshooting history, overall readiness and generation time.
 
-- Camera not working
-- Microphone not working
-- Speaker not working
-- Device permission issues
+## 🧪 Testing
 
-Users can confirm whether a suggested solution worked or continue
-to the next troubleshooting step.
+| Verification | Status |
+| :--- | :--- |
+| Production build | Passed |
+| Production preview initialization | Passed |
+| Device enumeration and granted permission detection | Verified |
+| Reset functionality | Verified |
+| Mobile layout in Chrome DevTools (393 px) | Visible upper sections verified |
+| Physical mobile devices and cross-browser compatibility | Further testing required |
 
-If all troubleshooting steps fail, the application recommends
-sharing the diagnostic report with the technical support team.
+## ⚠️ Limitations
 
-## Diagnostic Report
+- Camera and microphone access generally requires HTTPS or localhost.
+- Device availability depends on hardware, browser support and permissions.
+- Camera and speaker tests require user confirmation.
+- Mobile emulation does not verify physical mobile hardware compatibility.
+- A successful device check does not guarantee connectivity to an online class platform.
 
-The generated report includes:
+## 🔮 Future Enhancements
 
-- System information
-- Browser and operating system
-- Secure connection status
-- Device availability
-- Permission status
-- Device test results
-- Detected errors
-- Troubleshooting steps attempted
-- Overall readiness status
-- Report generation timestamp
-
-## Testing
-
-- Camera and microphone permission handling
-- Camera preview functionality
-- Microphone audio monitoring
-- Speaker audio playback
-- Troubleshooting workflows
-- Diagnostic report generation
-- Reset functionality
-- Responsive layout using Chrome DevTools
-- Production build verification
-
-## Limitations
-
-- Camera and microphone access requires HTTPS or localhost.
-- Device availability depends on connected hardware.
-- Browser API support may vary across browsers.
-- Speaker and camera verification require user confirmation.
-- Mobile layout simulation does not guarantee physical device compatibility.
-
-## Future Improvements
-
-- Network connectivity and latency testing
-- Automatic device change detection improvements
+- Network connectivity and latency diagnostics
 - Downloadable diagnostic reports
-- Additional browser-specific troubleshooting
-- Integration with technical support ticketing systems
+- Expanded browser-specific troubleshooting
+- Technical support ticketing integration
 
-## Author
+---
 
-**Bishnu Sah**
+<div align="center">
 
-GitHub: https://github.com/bishnu-sah
+### 👨‍💻 Developed by Bishnu Sah
 
-## Conclusion
+[![GitHub](https://img.shields.io/badge/GitHub-bishnu--sah-181717?style=for-the-badge&logo=github)](https://github.com/bishnu-sah)
 
-ClassReady simplifies device readiness checks and helps users
-identify and troubleshoot common technical issues before joining
-online classes.
+**Built to make online learning more reliable.**
+
+</div>
