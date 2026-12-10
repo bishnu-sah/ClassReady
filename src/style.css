@@ -1,0 +1,502 @@
+
+/* ==============================
+   Global Styles
+============================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --danger: #dc2626;
+    --warning: #b45309;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==============================
+   Header
+============================== */
+
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand h1 {
+    font-size: 28px;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+.brand p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ==============================
+   Main Container
+============================== */
+
+.container {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 0 24px;
+}
+
+/* ==============================
+   Welcome Section
+============================== */
+
+.welcome {
+    background: linear-gradient(
+        120deg,
+        #1e3a8a,
+        #2563eb
+    );
+    color: white;
+    padding: 35px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.welcome h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #dbeafe;
+    margin-bottom: 20px;
+}
+
+.welcome .primary-btn {
+    background: white;
+    color: #1d4ed8;
+}
+
+.welcome .primary-btn:hover {
+    background: #eff6ff;
+}
+
+/* ==============================
+   Cards
+============================== */
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    min-width: 0;
+}
+
+.card h2 {
+    font-size: 20px;
+    font-weight: 650;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.card-header h2 {
+    margin-bottom: 0;
+}
+
+/* ==============================
+   System Information
+============================== */
+
+.system-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.system-info > div {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.system-info span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.system-info strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   Device Grid
+============================== */
+
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.device-grid .card {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==============================
+   Status Indicators
+============================== */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.success {
+    background: #dcfce7;
+    color: var(--success);
+}
+
+.status.error {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+.status.warning {
+    background: #fef3c7;
+    color: var(--warning);
+}
+
+.status.checking {
+    background: #dbeafe;
+    color: var(--primary);
+}
+
+/* ==============================
+   Camera Preview
+============================== */
+
+#cameraPreview {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #0f172a;
+    border-radius: 10px;
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+/* ==============================
+   Inputs and Dropdowns
+============================== */
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 7px;
+}
+
+select {
+    width: 100%;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 17px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #f1f5f9;
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+}
+
+.primary-btn:hover {
+    background: var(--primary-hover);
+}
+
+.device-grid .primary-btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* ==============================
+   Microphone Level Meter
+============================== */
+
+.mic-meter {
+    width: 100%;
+    height: 20px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 25px 0 12px;
+}
+
+#micLevel {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #22c55e,
+        #16a34a
+    );
+    transition: width 0.08s linear;
+}
+
+#micLevelText {
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ==============================
+   Confirmation Buttons
+============================== */
+
+.confirmation {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.confirmation button {
+    margin: 4px 4px 4px 0;
+}
+
+#cameraYes,
+#speakerYes,
+#stepYes {
+    background: #f0fdf4;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+#cameraNo,
+#speakerNo,
+#stepNo {
+    background: #fff7ed;
+    color: #c2410c;
+    border-color: #fed7aa;
+}
+
+/* ==============================
+   Troubleshooting Assistant
+============================== */
+
+#troubleshootingPanel {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+#diagnosisTitle {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+#stepCounter {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+#troubleshootingStep {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+/* ==============================
+   Diagnostics
+============================== */
+
+#diagnosticOutput {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+}
+
+#resetCheck {
+    margin: 8px 0;
+}
+
+#notification {
+    margin-top: 15px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* ==============================
+   Footer
+============================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 1000px) {
+    .device-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .container {
+        padding: 0 15px;
+        margin-top: 20px;
+    }
+
+    .device-grid,
+    .system-info {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 24px;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    button {
+        min-height: 44px;
+    }
+}
+
+/* Diagnostic Report */
+
+.report-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+#diagnosticReport {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 24px;
+    border-radius: 12px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    max-height: 450px;
+    border: 1px solid #334155;
+}

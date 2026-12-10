@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Check your camera, microphone and speakers before joining an online class.">
+
+    <title>ClassReady | Device Check</title>
+
+    <link rel="stylesheet" href="/src/style.css">
+
+    <link rel="icon" href="data:,">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <div class="brand">
+            <h1>ClassReady</h1>
+            <p>Device Check & Troubleshooting Assistant</p>
+        </div>
+
+        <span id="overallStatus"
+              class="status"
+              aria-live="polite">
+            Not checked
+        </span>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+
+        <section class="welcome">
+
+            <h2>Let's get you ready for class</h2>
+
+            <p>
+                Check your camera, microphone and speakers
+                before joining your online class.
+            </p>
+
+            <button id="startCheck" class="primary-btn">
+                Start Device Check
+            </button>
+
+        </section>
+
+
+        <!-- System Information -->
+
+        <section class="card">
+
+            <h2>System Information</h2>
+
+            <div class="system-info">
+
+                <div>
+                    <span>Browser</span>
+                    <strong id="browser">Detecting...</strong>
+                </div>
+
+                <div>
+                    <span>Operating System</span>
+                    <strong id="os">Detecting...</strong>
+                </div>
+
+                <div>
+                    <span>Secure Connection</span>
+                    <strong id="secureContext">Checking...</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Device Checks -->
+
+        <div class="device-grid">
+
+            <!-- Camera -->
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <h2>Camera</h2>
+
+                    <span id="cameraStatus"
+                          class="status"
+                          aria-live="polite">
+                        Not checked
+                    </span>
+
+                </div>
+
+                <p>Make sure your video is visible.</p>
+
+                <video
+                    id="cameraPreview"
+                    aria-label="Live camera preview"
+                    autoplay
+                    playsinline
+                    muted>
+                </video>
+
+                <label for="cameraSelect">
+                    Select camera
+                </label>
+
+                <select id="cameraSelect">
+                    <option value="">Default camera</option>
+                </select>
+
+                <p>
+                    Permission:
+                    <strong id="cameraPermission">
+                        Unknown
+                    </strong>
+                </p>
+
+                <button id="testCamera" class="primary-btn">
+                    Test Camera
+                </button>
+
+                <div class="confirmation">
+
+                    <p>Can you see yourself?</p>
+
+                    <button id="cameraYes" disabled>
+                        Yes
+                    </button>
+
+                    <button id="cameraNo" disabled>
+                        No
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Microphone -->
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <h2>Microphone</h2>
+
+                    <span id="micStatus"
+                          class="status"
+                          aria-live="polite">
+                        Not checked
+                    </span>
+
+                </div>
+
+                <p>Speak normally to test your microphone.</p>
+
+                <div class="mic-meter"
+                     role="progressbar"
+                     aria-label="Microphone level"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0"
+                     id="micMeter">
+
+                    <div id="micLevel"></div>
+
+                </div>
+
+                <p id="micLevelText">
+                    No audio detected
+                </p>
+
+                <label for="micSelect">
+                    Select microphone
+                </label>
+
+                <select id="micSelect">
+                    <option value="">Default microphone</option>
+                </select>
+
+                <p>
+                    Permission:
+                    <strong id="micPermission">
+                        Unknown
+                    </strong>
+                </p>
+
+                <button id="testMic" class="primary-btn">
+                    Test Microphone
+                </button>
+
+            </section>
+
+
+            <!-- Speaker -->
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <h2>Speaker</h2>
+
+                    <span id="speakerStatus"
+                          class="status"
+                          aria-live="polite">
+                        Not checked
+                    </span>
+
+                </div>
+
+                <p>Play a sound to check your audio output.</p>
+
+                <button id="testSpeaker" class="primary-btn">
+                    Play Test Sound
+                </button>
+
+                <div class="confirmation">
+
+                    <p>Did you hear the sound?</p>
+
+                    <button id="speakerYes" disabled>
+                        Yes, I heard it
+                    </button>
+
+                    <button id="speakerNo" disabled>
+                        No, I didn't
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Troubleshooting Assistant -->
+
+        <section class="card">
+
+            <h2>Troubleshooting Assistant</h2>
+
+            <label for="problemSelect">
+                What problem are you experiencing?
+            </label>
+
+            <select id="problemSelect">
+
+                <option value="">
+                    Select your problem
+                </option>
+
+                <option value="camera">
+                    My camera is not working
+                </option>
+
+                <option value="microphone">
+                    Others cannot hear me
+                </option>
+
+                <option value="speaker">
+                    I cannot hear anyone
+                </option>
+
+                <option value="permission">
+                    Browser did not ask for permission
+                </option>
+
+            </select>
+
+            <button id="startTroubleshooting"
+                    class="primary-btn">
+                Find a Solution
+            </button>
+
+            <div id="troubleshootingPanel" hidden>
+
+                <h3 id="diagnosisTitle"></h3>
+
+                <p id="stepCounter"></p>
+
+                <p id="troubleshootingStep"
+                   aria-live="polite">
+                </p>
+
+                <div id="troubleshootingFeedback">
+
+                    <p>Did this fix your problem?</p>
+
+                    <button id="stepYes">
+                        Yes, it worked
+                    </button>
+
+                    <button id="stepNo">
+                        No, next step
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Support Diagnostics -->
+
+        <section class="card">
+
+            <h2>Support Diagnostics</h2>
+
+            <p>
+                Still having problems? Generate a diagnostic
+                report and share it with the technical
+                support team.
+            </p>
+
+            <div class="report-actions">
+
+                <button id="generateReport"
+                        class="primary-btn">
+                    Generate Report
+                </button>
+
+                <button id="copyReport" disabled>
+                    Copy Report
+                </button>
+
+                <button id="resetCheck">
+                    Reset Device Check
+                </button>
+
+            </div>
+
+            <pre id="diagnosticReport"
+                 aria-label="Diagnostic report"
+                 tabindex="0">No report generated yet.</pre>
+
+            <p>
+                This report contains technical information,
+                device test results and troubleshooting history.
+                It does not contain camera images or audio recordings.
+            </p>
+
+            <p id="notification"
+               role="status"
+               aria-live="polite">
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            ClassReady — Device Check & Troubleshooting Assistant
+        </p>
+
+        <p>
+            Your camera and microphone data stay on your device.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>
